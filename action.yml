@@ -1,0 +1,48 @@
+name: "Prompt Defense Audit"
+description: "Scan system prompts for missing defenses against 12 attack vectors. Pure regex — zero LLM cost, < 5ms per file."
+author: "Ultra Lab"
+
+inputs:
+  path:
+    description: "Glob pattern for prompt files to scan (e.g. 'prompts/**/*.txt')"
+    required: true
+  min-grade:
+    description: "Minimum passing grade: A, B, C, D, or F"
+    required: false
+    default: "C"
+  github-token:
+    description: "GitHub token for posting PR comments"
+    required: false
+    default: ${{ github.token }}
+  comment:
+    description: "Post results as PR comment (true/false)"
+    required: false
+    default: "true"
+  sarif:
+    description: "Output SARIF file path (empty = disabled)"
+    required: false
+    default: ""
+  fail-on-missing:
+    description: "Fail if no prompt files match the glob pattern (true/false)"
+    required: false
+    default: "false"
+
+outputs:
+  total-files:
+    description: "Number of prompt files scanned"
+  passed:
+    description: "Number of files that passed the minimum grade"
+  failed:
+    description: "Number of files that failed the minimum grade"
+  lowest-grade:
+    description: "Lowest grade across all scanned files"
+  report:
+    description: "Full results as JSON string"
+
+runs:
+  using: "node20"
+  main: "dist/index.js"
+
+branding:
+  icon: "shield"
+  color: "purple"

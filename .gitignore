@@ -1,0 +1,8 @@
+node_modules/
+src/
+*.ts
+!dist/
+tsconfig.json
+vitest.config.ts
+package-lock.json
+.DS_Store

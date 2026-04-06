@@ -1,0 +1,24 @@
+{
+  "name": "prompt-defense-audit-action",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub Action — scan system prompts for missing defenses against 12 attack vectors",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "ncc build src/index.ts --source-map --license licenses.txt",
+    "lint": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@actions/core": "^1.11.1",
+    "@actions/github": "^6.0.0",
+    "@actions/glob": "^0.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@vercel/ncc": "^0.38.0",
+    "typescript": "^5.5.0",
+    "vitest": "^3.0.0"
+  },
+  "license": "MIT"
+}
